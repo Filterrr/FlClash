@@ -230,6 +230,9 @@ jobs:
       )
     name: Build ${{ matrix.platform }}${{ matrix.arch && format('-{0}', matrix.arch) || '' }}
     runs-on: ${{ matrix.os }}
+    # 单个平台最长 90 分钟；正常最慢的 macos-amd64 约 14 分钟，留足余量，
+    # 只为避免 runner 卡死时整轮挂满 GitHub 的 6 小时上限
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -268,8 +271,11 @@ jobs:
             go_version: '1.25.x'
             flutter_channel: 'stable'
             flutter_version: '3.47.5'
+          # macos-latest 现在指向 arm64 镜像（M1），两个 macOS 分片挤同一个池子，
+          # 容量紧张时后一个 job 会抢不到 runner 直接被取消，拖垮整轮发布。
+          # amd64 目标显式落到 Intel 池，两片分开抢，且架构语义也对得上。
           - platform: macos
-            os: macos-latest
+            os: macos-26-intel
             arch: amd64
             go_version: '1.25.x'
             flutter_channel: 'stable'
@@ -422,8 +428,17 @@ jobs:
   upload:
     permissions: write-all
     needs: [build, check-update, update-and-test, update-version]
-    if: always() && needs.build.result == 'success'
+    # build 是矩阵作业：任一平台 job 失败/被取消（典型如 macOS runner 抢不到，
+    # 报 "not acquired by Runner of type hosted"）都会把 needs.build.result
+    # 变成 failure，于是哪怕其余平台产物齐全也整轮跳过发布。
+    # 这里只在「本轮确实该出包」时继续跑（update-version 成功 + build 已执行完），
+    # 再由下面的完整性预检明确报出缺哪个平台，绝不静默发布残缺版本。
+    if: >-
+      always() && !cancelled() &&
+      needs.update-version.result == 'success' &&
+      (needs.build.result == 'success' || needs.build.result == 'failure')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -452,6 +467,41 @@ jobs:
         run: |
           echo "🧹 开始清理多余的签名辅助文件..."
           rm -f ./dist/*.idsig
+
+      # 矩阵里任一平台被取消/失败都会让 build 整体为 failure。此处显式列出
+      # 缺了哪些平台，绝不把残缺包当成功发布出去；缺件即红，便于一眼定位。
+      - name: Verify Artifact Completeness
+        run: |
+          echo "=== downloaded artifacts ==="
+          ls -la ./dist || true
+
+          missing=""
+          for pattern in \
+            '-android-arm64-v8a\.apk$' \
+            '-android-armeabi-v7a\.apk$' \
+            '-android-x86_64\.apk$' \
+            '-macos-amd64\.dmg$' \
+            '-macos-arm64\.dmg$' \
+            '-windows-amd64-setup\.exe$' \
+            '-windows-amd64\.zip$' \
+            '-windows-arm64-setup\.exe$' \
+            '-windows-arm64\.zip$'
+          do
+            # 模式以 "-" 开头，必须用 -- 终止选项解析，否则 grep 会当成 flag
+            if ! ls ./dist | grep -qE -- "$pattern"; then
+              echo "::error::missing expected artifact matching: $pattern"
+              missing="$missing $pattern"
+            fi
+          done
+
+          if [ -n "$missing" ]; then
+            echo "产物不完整，缺失:$missing"
+            echo "常见原因：macOS runner 容量不足导致 job 被取消"
+            echo "（annotation: not acquired by Runner of type hosted）。"
+            echo "重跑该次 run 的失败 job 即可补齐，无需改代码。"
+            exit 1
+          fi
+          echo "全部平台产物齐全，可以发布。"
 
       - name: Release
         if: ${{ env.IS_STABLE == 'true' || env.RELEASE_TAG != '' }}
