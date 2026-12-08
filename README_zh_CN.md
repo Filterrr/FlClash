@@ -1,127 +1,94 @@
-<div>
-
-[**English**](README.md)
-
+<div align="center">
+  <img src="assets/images/icon.png" alt="FlClash 应用图标" width="104" />
+  <h1>FlClash</h1>
+  <p><strong>简洁、跨平台的 Clash.Meta 客户端</strong><br />用清晰直观的界面管理代理配置。</p>
+  <p>
+    <a href="https://github.com/Filterrr/FlClash/releases"><img alt="GitHub 最新版本" src="https://img.shields.io/github/v/release/Filterrr/FlClash?style=for-the-badge&logo=github&label=Release"></a>
+    <a href="https://github.com/Filterrr/FlClash/releases"><img alt="下载量" src="https://img.shields.io/github/downloads/Filterrr/FlClash/total?style=for-the-badge&logo=github"></a>
+    <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/Filterrr/FlClash?style=for-the-badge"></a>
+  </p>
+  <p><a href="README.md">English</a> · <a href="https://t.me/FlClash">Telegram 社区</a></p>
 </div>
 
-## FlClash
+## 先看一眼
 
-[![Downloads](https://img.shields.io/github/downloads/chen08209/FlClash/total?style=flat-square&logo=github)](https://github.com/chen08209/FlClash/releases/)[![Last Version](https://img.shields.io/github/release/chen08209/FlClash/all.svg?style=flat-square)](https://github.com/chen08209/FlClash/releases/)[![License](https://img.shields.io/github/license/chen08209/FlClash?style=flat-square)](LICENSE)
+<div align="center">
+  <img src="snapshots/desktop.gif" alt="FlClash 桌面端界面" width="62%" />
+  &nbsp;&nbsp;
+  <img src="snapshots/mobile.gif" alt="FlClash 移动端界面" width="27%" />
+</div>
 
-[![Channel](https://img.shields.io/badge/Telegram-Channel-blue?style=flat-square&logo=telegram)](https://t.me/FlClash)
+<p align="center"><sub>桌面端与移动端界面预览 · 图片为动态演示</sub></p>
 
-基于ClashMeta的多平台代理客户端，简单易用，开源无广告。
+## FlClash 是什么？
 
-on Desktop:
-<p style="text-align: center;">
-    <img alt="desktop" src="snapshots/desktop.gif">
-</p>
+FlClash 是一款基于 **Clash.Meta** 的开源代理客户端，覆盖桌面与移动平台。界面采用 Material You 风格并针对不同屏幕尺寸自适应，简洁易用、无广告。
 
-on Mobile:
-<p style="text-align: center;">
-    <img alt="mobile" src="snapshots/mobile.gif">
-</p>
+### 主要特点
 
-## Features
+- **多平台使用**：支持 Android、Windows、macOS 和 Linux。
+- **清爽自适应界面**：Material You 风格、多种主题与深色模式。
+- **方便管理配置**：支持导入订阅链接与管理代理配置。
+- **跨设备同步**：支持通过 WebDAV 同步应用数据。
 
-✈️ 多平台: Android, Windows, macOS and Linux
+## 下载
 
-💻 自适应多个屏幕尺寸,多种颜色主题可供选择
+前往 **[GitHub Releases](https://github.com/Filterrr/FlClash/releases)** 获取适用于各平台的最新版本，并查看对应的版本说明。
 
-💡 基本 Material You 设计, 类[Surfboard](https://github.com/getsurfboard/surfboard)用户界面
+也可以查看上游的 [F-Droid 页面](https://chen08209.github.io/FlClash-fdroid-repo/repo?fingerprint=789D6D32668712EF7672F9E58DEEB15FBD6DCEEC5AE7A4371EA72F2AAE8A12FD)。
 
-☁️ 支持通过WebDAV同步数据
+## 快速开始
 
-✨ 支持一键导入订阅, 深色模式
+1. 从 [Releases](https://github.com/Filterrr/FlClash/releases) 下载并安装对应平台的版本。
+2. 启动 FlClash，通过订阅链接或配置文件导入配置。
+3. 选择代理并启动客户端。
 
-## Use
+### Android 自动化 Intent
 
-### Linux
+Android 应用可通过以下广播 action 控制客户端：
 
-⚠️ 使用前请确保安装以下依赖
+```text
+com.follow.clash.action.START
+com.follow.clash.action.STOP
+com.follow.clash.action.CHANGE
+```
 
-   ```bash
-    sudo apt-get install appindicator3-0.1 libappindicator3-dev
-    sudo apt-get install keybinder-3.0
-   ```
+## 从源码构建
 
-### Android
+### 环境要求
 
-支持下列操作
+- Flutter 与 Dart（版本约束见 [`pubspec.yaml`](pubspec.yaml)）
+- Go 工具链
+- 对应平台的构建工具；构建 Android 版本还需要 Android SDK 和 NDK
 
-   ```bash
-    com.follow.clash.action.START
-    
-    com.follow.clash.action.STOP
-    
-    com.follow.clash.action.CHANGE
-   ```
+先初始化子模块：
 
-## Download
+```bash
+git submodule update --init --recursive
+```
 
-<a href="https://chen08209.github.io/FlClash-fdroid-repo/repo?fingerprint=789D6D32668712EF7672F9E58DEEB15FBD6DCEEC5AE7A4371EA72F2AAE8A12FD"><img alt="Get it on F-Droid" src="snapshots/get-it-on-fdroid.svg" width="200px"/></a> <a href="https://github.com/chen08209/FlClash/releases"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" width="200px"/></a>
+在仓库根目录运行对应平台的构建脚本：
 
-## Build
+```bash
+# Android
+dart setup.dart android
 
-1. 更新 submodules
-   ```bash
-   git submodule update --init --recursive
-   ```
+# Windows
+dart setup.dart windows --arch amd64
 
-2. 安装 `Flutter` 以及 `Golang` 环境
+# Linux
+dart setup.dart linux --arch amd64
 
-3. 构建应用
+# macOS
+dart setup.dart macos --arch arm64
+```
 
-    - android
+支持指定时使用 `--arch arm64` 或 `--arch amd64`。Windows、macOS 构建分别需要在对应系统上执行。Linux 构建需要 GTK、app-indicator、keybinder 及打包工具；构建脚本会安装这些系统依赖。Android 构建还需安装 SDK/NDK，并按本机环境配置 `ANDROID_NDK`。
 
-        1. 安装  `Android SDK` ,  `Android NDK`
+## 支持项目
 
-        2. 设置 `ANDROID_NDK` 环境变量
+如果 FlClash 对你有帮助，欢迎在 GitHub 点亮 ⭐。问题交流与项目动态请关注 [Telegram 社区](https://t.me/FlClash)。
 
-        3. 运行构建脚本
+---
 
-           ```bash
-           dart .\setup.dart android
-           ```
-
-    - windows
-
-        1. 你需要一个windows客户端
-
-        2. 安装 `Gcc`，`Inno Setup`
-
-        3. 运行构建脚本
-
-           ```bash
-           dart .\setup.dart windows --arch <arm64 | amd64>
-           ```
-
-    - linux
-
-        1. 你需要一个linux客户端
-
-        2. 运行构建脚本
-
-           ```bash
-           dart .\setup.dart linux --arch <arm64 | amd64>
-           ```
-
-    - macOS
-
-        1. 你需要一个macOS客户端
-
-        2. 运行构建脚本
-
-           ```bash
-           dart .\setup.dart macos --arch <arm64 | amd64>
-           ```
-
-## Star History
-
-支持开发者的最简单方式是点击页面顶部的星标（⭐）。
-
-<p style="text-align: center;">
-    <a href="https://api.star-history.com/svg?repos=chen08209/FlClash&Date">
-        <img alt="start" width=50% src="https://api.star-history.com/svg?repos=chen08209/FlClash&Date"/>
-    </a>
-</p>
+<div align="center"><sub>开源 · 无广告 · 覆盖桌面与移动平台</sub></div>
