@@ -1,129 +1,94 @@
-
-
-<div>
-
-[**简体中文**](README_zh_CN.md)
-
+<div align="center">
+  <img src="assets/images/icon.png" alt="FlClash app icon" width="104" />
+  <h1>FlClash</h1>
+  <p><strong>A clean, cross-platform Clash.Meta client.</strong><br />Manage your proxy profiles with a clear, adaptive interface.</p>
+  <p>
+    <a href="https://github.com/Filterrr/FlClash/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/Filterrr/FlClash?style=for-the-badge&logo=github&label=Release"></a>
+    <a href="https://github.com/Filterrr/FlClash/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Filterrr/FlClash/total?style=for-the-badge&logo=github"></a>
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/Filterrr/FlClash?style=for-the-badge"></a>
+  </p>
+  <p><a href="README_zh_CN.md">简体中文</a> · <a href="https://t.me/FlClash">Telegram</a></p>
 </div>
 
-## FlClash
+## A quick look
 
-[![Downloads](https://img.shields.io/github/downloads/chen08209/FlClash/total?style=flat-square&logo=github)](https://github.com/chen08209/FlClash/releases/)[![Last Version](https://img.shields.io/github/release/chen08209/FlClash/all.svg?style=flat-square)](https://github.com/chen08209/FlClash/releases/)[![License](https://img.shields.io/github/license/chen08209/FlClash?style=flat-square)](LICENSE)
+<div align="center">
+  <img src="snapshots/desktop.gif" alt="FlClash desktop interface" width="62%" />
+  &nbsp;&nbsp;
+  <img src="snapshots/mobile.gif" alt="FlClash mobile interface" width="27%" />
+</div>
 
-[![Channel](https://img.shields.io/badge/Telegram-Channel-blue?style=flat-square&logo=telegram)](https://t.me/FlClash)
+<p align="center"><sub>Desktop and mobile interfaces · The screenshots are animated previews.</sub></p>
 
-A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.
+## What is FlClash?
 
-on Desktop:
-<p style="text-align: center;">
-    <img alt="desktop" src="snapshots/desktop.gif">
-</p>
+FlClash is an open-source proxy client based on **Clash.Meta**. It brings desktop and mobile together in one app, with an adaptive interface inspired by Material You—without ads.
 
-on Mobile:
-<p style="text-align: center;">
-    <img alt="mobile" src="snapshots/mobile.gif">
-</p>
+### Highlights
 
-## Features
-
-✈️ Multi-platform: Android, Windows, macOS and Linux
-
-💻 Adaptive multiple screen sizes, Multiple color themes available
-
-💡 Based on Material You Design, [Surfboard](https://github.com/getsurfboard/surfboard)-like UI
-
-☁️ Supports data sync via WebDAV
-
-✨ Support subscription link, Dark mode
-
-## Use
-
-### Linux
-
-⚠️ Make sure to install the following dependencies before using them
-
-   ```bash
-    sudo apt-get install appindicator3-0.1 libappindicator3-dev
-    sudo apt-get install keybinder-3.0
-   ```
-
-### Android
-
-Support the following actions
-
-   ```bash
-    com.follow.clash.action.START
-    
-    com.follow.clash.action.STOP
-    
-    com.follow.clash.action.CHANGE
-   ```
+- **One app, multiple platforms** — Android, Windows, macOS, and Linux.
+- **Adaptive, familiar UI** — Material You-inspired design, multiple themes, and dark mode.
+- **Manage profiles with ease** — Import subscription links and organize your proxy configuration.
+- **Sync your data** — WebDAV support helps keep app data in sync.
 
 ## Download
 
-<a href="https://github.com/Filterrr/FlClash/releases"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" width="200px"/></a>
+Get the latest build from **[GitHub Releases](https://github.com/Filterrr/FlClash/releases)**. Check the release notes for platform-specific packages and changes.
 
-## Build
+For the upstream F-Droid listing, see [FlClash on F-Droid](https://chen08209.github.io/FlClash-fdroid-repo/repo?fingerprint=789D6D32668712EF7672F9E58DEEB15FBD6DCEEC5AE7A4371EA72F2AAE8A12FD).
 
-1. Update submodules
-   ```bash
-   git submodule update --init --recursive
-   ```
+## Getting started
 
-2. Install `Flutter` and `Golang` environment
+1. Install the package for your platform from [Releases](https://github.com/Filterrr/FlClash/releases).
+2. Open FlClash and import a profile using its subscription link or configuration file.
+3. Select a proxy and start the client.
 
-3. Build Application
+### Android automation intents
 
-    - android
+Android apps can control the client with these broadcast actions:
 
-        1. Install  `Android SDK` ,  `Android NDK`
+```text
+com.follow.clash.action.START
+com.follow.clash.action.STOP
+com.follow.clash.action.CHANGE
+```
 
-        2. Set `ANDROID_NDK` environment variables
+## Build from source
 
-        3. Run Build script
+### Requirements
 
-           ```bash
-           dart .\setup.dart android
-           ```
+- Flutter and Dart (compatible with the SDK constraint in [`pubspec.yaml`](pubspec.yaml))
+- Go toolchain
+- Platform build tools; Android builds also require Android SDK and NDK
 
-    - windows
+Initialize submodules before building:
 
-        1. You need a windows client
+```bash
+git submodule update --init --recursive
+```
 
-        2. Install  `Gcc`，`Inno Setup`，`Rust`
+Then run the platform build script from the repository root:
 
-        3. Run build script
+```bash
+# Android
+dart setup.dart android
 
-           ```bash
-           dart .\setup.dart windows --arch <arm64 | amd64>
-           ```
+# Windows
+dart setup.dart windows --arch amd64
 
-    - linux
+# Linux
+dart setup.dart linux --arch amd64
 
-        1. You need a linux client
+# macOS
+dart setup.dart macos --arch arm64
+```
 
-        2. Run build script
+Use `--arch arm64` or `--arch amd64` where supported. Windows builds require Windows; macOS builds require macOS. Linux builds need GTK, app-indicator, keybinder, and packaging tools; the setup script installs these system dependencies. For Android, install the Android SDK/NDK and configure `ANDROID_NDK` as required by your environment.
 
-           ```bash
-           dart .\setup.dart linux --arch <arm64 | amd64>
-           ```
+## Support the project
 
-    - macOS
+If FlClash is useful to you, consider leaving a ⭐ on GitHub. For questions and community updates, visit the [Telegram channel](https://t.me/FlClash).
 
-        1. You need a macOS client
+---
 
-        2. Run build script
-
-           ```bash
-           dart .\setup.dart macos --arch <arm64 | amd64>
-           ```
-
-## Star
-
-The easiest way to support developers is to click on the star (⭐) at the top of the page.
-
-<p style="text-align: center;">
-    <a href="https://api.star-history.com/svg?repos=chen08209/FlClash&Date">
-        <img alt="start" width=50% src="https://api.star-history.com/svg?repos=chen08209/FlClash&Date"/>
-    </a>
-</p>
+<div align="center"><sub>Open source · Ad-free · Built for desktop and mobile</sub></div>
