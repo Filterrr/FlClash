@@ -352,7 +352,11 @@ jobs:
           go mod download
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        # 锁死到 v2.24.0：@v2 浮动 tag 在 2026-12-04 之后指向的 setup.sh 直接调 unzip，
+        # 而 Git for Windows 已不再自带 unzip，windows runner 会以
+        # "unzip: command not found"（exit 127）炸在 Setup Flutter。
+        # v2.24.0 才补上 tar.exe 解压 zip 的回退，这里固定提交，别再用浮动 tag。
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: ${{ matrix.flutter_channel }}
           # 使用 action 默认缓存键（含 channel/version/arch 与引擎 hash）：
