@@ -1,4 +1,5 @@
 import 'package:fl_clash/clash/clash.dart';
+import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/services/automation_service.dart';
 import 'package:fl_clash/services/profile_snapshot.dart';
@@ -58,7 +59,7 @@ class _AutomationFragmentState extends State<AutomationFragment> {
   }
 
   String _formatTime(DateTime? time) {
-    if (time == null) return '暂无快照';
+    if (time == null) return appLocalizations.noSnapshot;
     String two(int v) => v.toString().padLeft(2, '0');
     return '${time.year}-${two(time.month)}-${two(time.day)} '
         '${two(time.hour)}:${two(time.minute)}';
@@ -94,10 +95,10 @@ class _AutomationFragmentState extends State<AutomationFragment> {
     return ListView(
       padding: const EdgeInsets.only(top: 4, bottom: 24),
       children: [
-        _sectionCard('定时测速', [
+        _sectionCard(appLocalizations.autoTestSection, [
           SwitchListTile(
-            title: const Text('启用定时测速'),
-            subtitle: const Text('只在 App 前台生效'),
+            title: Text(appLocalizations.autoTestEnable),
+            subtitle: Text(appLocalizations.autoTestEnableDesc),
             value: _config.autoTestEnabled,
             onChanged: (value) {
               _config.autoTestEnabled = value;
@@ -106,7 +107,7 @@ class _AutomationFragmentState extends State<AutomationFragment> {
           ),
           if (_config.autoTestEnabled) ...[
             ListTile(
-              title: const Text('测速间隔'),
+              title: Text(appLocalizations.testInterval),
               subtitle: Slider(
                 min: 1,
                 max: 120,
@@ -114,17 +115,22 @@ class _AutomationFragmentState extends State<AutomationFragment> {
                 value: _config.intervalMinutes
                     .clamp(1, 120)
                     .toDouble(),
-                label: '${_config.intervalMinutes} 分钟',
+                label:
+                    '${_config.intervalMinutes} ${appLocalizations.minutes}',
                 onChanged: (value) {
                   setState(() => _config.intervalMinutes = value.round());
                 },
                 onChangeEnd: (_) => _persist(),
               ),
-              trailing: Text('${_config.intervalMinutes} 分'),
+              trailing: Text(
+                '${_config.intervalMinutes} ${appLocalizations.minutesShort}',
+              ),
             ),
             ListTile(
-              title: const Text('目标策略组'),
-              subtitle: Text(_config.groupName ?? '未指定(全部 Selector 组)'),
+              title: Text(appLocalizations.targetGroup),
+              subtitle: Text(
+                _config.groupName ?? appLocalizations.targetGroupNone,
+              ),
               trailing: const Icon(Icons.chevron_right),
               onTap: _groups.isEmpty
                   ? null
@@ -137,7 +143,9 @@ class _AutomationFragmentState extends State<AutomationFragment> {
                             shrinkWrap: true,
                             children: [
                               ListTile(
-                                title: const Text('全部 Selector 组'),
+                                title: Text(
+                                  appLocalizations.allSelectorGroups,
+                                ),
                                 onTap: () => Navigator.of(context).pop(''),
                               ),
                               for (final name in _groups)
@@ -156,10 +164,9 @@ class _AutomationFragmentState extends State<AutomationFragment> {
                     },
             ),
             SwitchListTile(
-              title: const Text('自动切换到最快节点'),
+              title: Text(appLocalizations.autoSwitchFastest),
               subtitle: Text(
-                '连续 ${_config.switchStreak} 次最快的节点才切 —— '
-                '单次测速抖动大,立刻切会让节点反复横跳',
+                appLocalizations.autoSwitchFastestDesc(_config.switchStreak),
               ),
               value: _config.autoSwitch,
               onChanged: (value) {
@@ -169,10 +176,10 @@ class _AutomationFragmentState extends State<AutomationFragment> {
             ),
           ],
         ]),
-        _sectionCard('网络变化', [
+        _sectionCard(appLocalizations.networkChangeSection, [
           SwitchListTile(
-            title: const Text('切换网络时自动重测'),
-            subtitle: const Text('WiFi <-> 蜂窝切换后历史延迟基本作废,立即重测一轮'),
+            title: Text(appLocalizations.retestOnNetworkChange),
+            subtitle: Text(appLocalizations.retestOnNetworkChangeDesc),
             value: _config.triggerOnNetworkChange,
             onChanged: (value) {
               _config.triggerOnNetworkChange = value;
@@ -180,11 +187,11 @@ class _AutomationFragmentState extends State<AutomationFragment> {
             },
           ),
         ]),
-        _sectionCard('立即执行', [
+        _sectionCard(appLocalizations.runNowSection, [
           ListTile(
             leading: const Icon(Icons.speed),
-            title: const Text('测速一轮(可自动切换)'),
-            subtitle: const Text('手动跑一次上面的策略'),
+            title: Text(appLocalizations.testOnce),
+            subtitle: Text(appLocalizations.testOnceDesc),
             trailing: _testing
                 ? const SizedBox(
                     width: 18,
@@ -201,22 +208,26 @@ class _AutomationFragmentState extends State<AutomationFragment> {
                     setState(() => _testing = false);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('完成,共测 ${delays.length} 个节点'),
+                        content: Text(
+                          appLocalizations.testDoneCount(delays.length),
+                        ),
                       ),
                     );
                   },
           ),
         ]),
-        _sectionCard('配置回滚', [
+        _sectionCard(appLocalizations.rollbackSection, [
           ListTile(
             leading: const Icon(Icons.history),
-            title: const Text('订阅快照'),
-            subtitle: Text('更新前自动留一份 · ${_formatTime(_snapshotTime)}'),
+            title: Text(appLocalizations.profileSnapshot),
+            subtitle: Text(
+              appLocalizations.snapshotKeptAt(_formatTime(_snapshotTime)),
+            ),
           ),
           ListTile(
             leading: Icon(Icons.restore, color: colorScheme.primary),
-            title: const Text('恢复到上一版配置'),
-            subtitle: const Text('用快照覆盖当前订阅配置'),
+            title: Text(appLocalizations.restorePreviousProfile),
+            subtitle: Text(appLocalizations.restorePreviousProfileDesc),
             onTap: _snapshotTime == null
                 ? null
                 : () async {
@@ -226,18 +237,16 @@ class _AutomationFragmentState extends State<AutomationFragment> {
                     final confirmed = await showDialog<bool>(
                       context: context,
                       builder: (_) => AlertDialog(
-                        title: const Text('恢复上一版配置?'),
-                        content: const Text(
-                          '当前订阅配置会被快照覆盖。恢复后建议重新应用一次配置。',
-                        ),
+                        title: Text(appLocalizations.restoreConfirmTitle),
+                        content: Text(appLocalizations.restoreConfirmDesc),
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.of(context).pop(false),
-                            child: const Text('取消'),
+                            child: Text(appLocalizations.cancel),
                           ),
                           FilledButton(
                             onPressed: () => Navigator.of(context).pop(true),
-                            child: const Text('恢复'),
+                            child: Text(appLocalizations.restore),
                           ),
                         ],
                       ),
@@ -246,7 +255,13 @@ class _AutomationFragmentState extends State<AutomationFragment> {
                     final ok = await ProfileSnapshotService.restore(profileId);
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(ok ? '已恢复' : '恢复失败')),
+                      SnackBar(
+                        content: Text(
+                          ok
+                              ? appLocalizations.restoreSuccess
+                              : appLocalizations.restoreFailed,
+                        ),
+                      ),
                     );
                   },
           ),
@@ -254,8 +269,7 @@ class _AutomationFragmentState extends State<AutomationFragment> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: Text(
-            '定时器只在 App 前台运行(Flutter 的 Timer 在后台会被系统挂起)。'
-            '需要真正的常驻自动化,得下沉到原生侧。',
+            appLocalizations.automationTip,
             style: TextStyle(
               fontSize: 12,
               color: colorScheme.onSurfaceVariant,

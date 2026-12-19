@@ -1,4 +1,5 @@
 import 'package:fl_clash/clash/clash.dart';
+import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/state.dart';
 import 'package:flutter/material.dart';
@@ -71,7 +72,7 @@ class _DiagnosticsFragmentState extends State<DiagnosticsFragment> {
     final target = _controller.text.trim();
     if (target.isEmpty) {
       setState(() {
-        _error = '请输入域名、IP 或 host:port';
+        _error = appLocalizations.diagnosticsInputTip;
         _result = null;
       });
       return;
@@ -166,7 +167,7 @@ class _DiagnosticsFragmentState extends State<DiagnosticsFragment> {
   Widget _buildRuleChecker() {
     final result = _result;
     return _buildCard(
-      title: '分流诊断',
+      title: appLocalizations.diagnosticsRuleTitle,
       icon: Icons.alt_route,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -187,7 +188,7 @@ class _DiagnosticsFragmentState extends State<DiagnosticsFragment> {
               FilledButton.icon(
                 onPressed: _checking ? null : _check,
                 icon: const Icon(Icons.search, size: 18),
-                label: const Text('诊断'),
+                label: Text(appLocalizations.diagnosticsCheck),
               ),
               const SizedBox(width: 8),
               TextButton(
@@ -198,7 +199,7 @@ class _DiagnosticsFragmentState extends State<DiagnosticsFragment> {
                     _error = null;
                   });
                 },
-                child: const Text('清空'),
+                child: Text(appLocalizations.clear),
               ),
             ],
           ),
@@ -212,11 +213,11 @@ class _DiagnosticsFragmentState extends State<DiagnosticsFragment> {
           if (result != null) ...[
             const Divider(height: 24),
             if (!result.matched)
-              const Text('没有命中任何规则。检查配置里是否有 MATCH 兜底。')
+              Text(appLocalizations.diagnosticsNoMatch)
             else ...[
-              _buildRow('命中规则', result.rule),
-              if (result.payload.isNotEmpty) _buildRow('匹配内容', result.payload),
-              _buildRow('落点', result.adapter),
+              _buildRow(appLocalizations.matchedRule, result.rule),
+              if (result.payload.isNotEmpty) _buildRow(appLocalizations.matchedPayload, result.payload),
+              _buildRow(appLocalizations.matchedAdapter, result.adapter),
               const SizedBox(height: 8),
               SelectableText(
                 result.ruleText,
@@ -234,16 +235,18 @@ class _DiagnosticsFragmentState extends State<DiagnosticsFragment> {
 
   Widget _buildCoreHealth() {
     return _buildCard(
-      title: '核心运行时',
+      title: appLocalizations.coreRuntime,
       icon: Icons.memory,
       trailing: IconButton(
         onPressed: _loadingStats ? null : _refreshStats,
         icon: const Icon(Icons.refresh, size: 20),
-        tooltip: '刷新',
+        tooltip: appLocalizations.refresh,
       ),
       child: _stats.isEmpty
           ? Text(
-              _loadingStats ? '读取中…' : '暂无数据(core 可能尚未启动)',
+              _loadingStats
+                  ? appLocalizations.loading
+                  : appLocalizations.coreStatsEmpty,
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -251,14 +254,17 @@ class _DiagnosticsFragmentState extends State<DiagnosticsFragment> {
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildRow('堆在用', _formatBytes(_stats.heapAlloc)),
-                _buildRow('堆申请', _formatBytes(_stats.heapSys)),
-                _buildRow('已归还系统', _formatBytes(_stats.heapReleased)),
-                _buildRow('进程总内存', _formatBytes(_stats.sys)),
-                _buildRow('GC 次数', '${_stats.numGC}'),
-                _buildRow('强制 GC', '${_stats.numForcedGC}'),
+                _buildRow(appLocalizations.heapAlloc, _formatBytes(_stats.heapAlloc)),
+                _buildRow(appLocalizations.heapSys, _formatBytes(_stats.heapSys)),
                 _buildRow(
-                  'GC CPU 占比',
+                  appLocalizations.heapReleased,
+                  _formatBytes(_stats.heapReleased),
+                ),
+                _buildRow(appLocalizations.processMemory, _formatBytes(_stats.sys)),
+                _buildRow(appLocalizations.gcCount, '${_stats.numGC}'),
+                _buildRow(appLocalizations.forcedGcCount, '${_stats.numForcedGC}'),
+                _buildRow(
+                  appLocalizations.gcCpuFraction,
                   '${(_stats.gcCPUFraction * 100).toStringAsFixed(2)} %',
                 ),
               ],
@@ -269,23 +275,23 @@ class _DiagnosticsFragmentState extends State<DiagnosticsFragment> {
   Widget _buildDnsPanel() {
     final colorScheme = Theme.of(context).colorScheme;
     return _buildCard(
-      title: 'DNS 解析',
+      title: appLocalizations.dnsResolve,
       icon: Icons.dns_outlined,
       trailing: IconButton(
         onPressed: () => setState(() => _dnsLogs = _collectDnsLogs()),
         icon: const Icon(Icons.refresh, size: 20),
-        tooltip: '刷新',
+        tooltip: appLocalizations.refresh,
       ),
       child: _dnsLogs.isEmpty
           ? Text(
-              '暂无 DNS 日志。需要在设置里打开「日志」开关,core 才会推送。',
+              appLocalizations.dnsLogsEmpty,
               style: TextStyle(color: colorScheme.onSurfaceVariant),
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '最近 ${_dnsLogs.length} 条(来自 core 日志)',
+                  appLocalizations.dnsLogsCount(_dnsLogs.length),
                   style: TextStyle(
                     fontSize: 11,
                     color: colorScheme.onSurfaceVariant,

@@ -292,7 +292,7 @@ class NameserverItem extends StatelessWidget {
           shouldRebuild: (prev, next) => !stringListEquality.equals(prev, next),
           builder: (_, nameserver, __) {
             return ListPage(
-              title: "域名服务器",
+              title: appLocalizations.nameserver,
               items: nameserver,
               titleBuilder: (item) => Text(item),
               onChange: (items) {

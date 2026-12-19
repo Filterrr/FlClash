@@ -263,38 +263,38 @@ class _ToolboxFragmentState extends State<ToolsFragment> {
         children: [
           ListItem.open(
             iconData: Icons.auto_mode,
-            title: const Text('自动化'),
-            subtitle: const Text('定时测速 / 优选 / 网络变化 / 回滚'),
-            delegate: const OpenDelegate(
-              title: '自动化',
-              widget: AutomationFragment(),
+            title: Text(appLocalizations.automation),
+            subtitle: Text(appLocalizations.automationDesc),
+            delegate: OpenDelegate(
+              title: appLocalizations.automation,
+              widget: const AutomationFragment(),
             ),
           ),
           ListItem.open(
             iconData: Icons.bar_chart,
-            title: const Text('流量统计'),
-            subtitle: const Text('今日 / 本月 / 近 14 天'),
-            delegate: const OpenDelegate(
-              title: '流量统计',
-              widget: StatisticsFragment(),
+            title: Text(appLocalizations.trafficUsage),
+            subtitle: Text(appLocalizations.statisticsDesc),
+            delegate: OpenDelegate(
+              title: appLocalizations.trafficUsage,
+              widget: const StatisticsFragment(),
             ),
           ),
           ListItem.open(
             iconData: Icons.call_split,
-            title: const Text('按应用分流'),
-            subtitle: const Text('生成 PROCESS-NAME 规则'),
-            delegate: const OpenDelegate(
-              title: '按应用分流',
-              widget: AppRoutingFragment(),
+            title: Text(appLocalizations.appRouting),
+            subtitle: Text(appLocalizations.appRoutingDesc),
+            delegate: OpenDelegate(
+              title: appLocalizations.appRouting,
+              widget: const AppRoutingFragment(),
             ),
           ),
           ListItem.open(
             iconData: Icons.troubleshoot,
-            title: const Text('诊断工具'),
-            subtitle: const Text('分流规则测试 / 核心内存'),
-            delegate: const OpenDelegate(
-              title: '诊断工具',
-              widget: DiagnosticsFragment(),
+            title: Text(appLocalizations.diagnostics),
+            subtitle: Text(appLocalizations.diagnosticsDesc),
+            delegate: OpenDelegate(
+              title: appLocalizations.diagnostics,
+              widget: const DiagnosticsFragment(),
             ),
           ),
           ListItem.open(

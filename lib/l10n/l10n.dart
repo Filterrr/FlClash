@@ -3386,6 +3386,486 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Today`
+  String get today {
+    return Intl.message('Today', name: 'today', desc: '', args: []);
+  }
+
+  /// `Yesterday`
+  String get yesterday {
+    return Intl.message('Yesterday', name: 'yesterday', desc: '', args: []);
+  }
+
+  /// `This month`
+  String get thisMonth {
+    return Intl.message('This month', name: 'thisMonth', desc: '', args: []);
+  }
+
+  /// `Last {days} days`
+  String statisticsRecentDays(Object days) {
+    return Intl.message('Last $days days', name: 'statisticsRecentDays', desc: '', args: [days]);
+  }
+
+  /// `Refresh`
+  String get refresh {
+    return Intl.message('Refresh', name: 'refresh', desc: '', args: []);
+  }
+
+  /// `Clear statistics`
+  String get clearStatistics {
+    return Intl.message('Clear statistics', name: 'clearStatistics', desc: '', args: []);
+  }
+
+  /// `Node quality`
+  String get nodeQuality {
+    return Intl.message('Node quality', name: 'nodeQuality', desc: '', args: []);
+  }
+
+  /// `Sorted by latest delay, up to {count} shown`
+  String nodeQualityDesc(Object count) {
+    return Intl.message('Sorted by latest delay, up to $count shown', name: 'nodeQualityDesc', desc: '', args: [count]);
+  }
+
+  /// `No delay records yet. Run a test on the Proxies page to start collecting.`
+  String get nodeQualityEmpty {
+    return Intl.message('No delay records yet. Run a test on the Proxies page to start collecting.', name: 'nodeQualityEmpty', desc: '', args: []);
+  }
+
+  /// `Avg {value} ms`
+  String nodeAverageDelay(Object value) {
+    return Intl.message('Avg $value ms', name: 'nodeAverageDelay', desc: '', args: [value]);
+  }
+
+  /// `Jitter {value} ms`
+  String nodeJitter(Object value) {
+    return Intl.message('Jitter $value ms', name: 'nodeJitter', desc: '', args: [value]);
+  }
+
+  /// `Success {value}%`
+  String nodeSuccessRate(Object value) {
+    return Intl.message('Success $value%', name: 'nodeSuccessRate', desc: '', args: [value]);
+  }
+
+  /// `Timeout`
+  String get timeout {
+    return Intl.message('Timeout', name: 'timeout', desc: '', args: []);
+  }
+
+  /// `Stats are based on the core\'s cumulative traffic, sampled every 30 seconds. They restart from zero after a process restart or manual reset, and traffic while suspended in background is filled in on resume.`
+  String get statisticsTip {
+    return Intl.message('Stats are based on the core\'s cumulative traffic, sampled every 30 seconds. They restart from zero after a process restart or manual reset, and traffic while suspended in background is filled in on resume.', name: 'statisticsTip', desc: '', args: []);
+  }
+
+  /// `Enter a domain, IP or host:port`
+  String get diagnosticsInputTip {
+    return Intl.message('Enter a domain, IP or host:port', name: 'diagnosticsInputTip', desc: '', args: []);
+  }
+
+  /// `Rule diagnostics`
+  String get diagnosticsRuleTitle {
+    return Intl.message('Rule diagnostics', name: 'diagnosticsRuleTitle', desc: '', args: []);
+  }
+
+  /// `Diagnose`
+  String get diagnosticsCheck {
+    return Intl.message('Diagnose', name: 'diagnosticsCheck', desc: '', args: []);
+  }
+
+  /// `Clear`
+  String get clear {
+    return Intl.message('Clear', name: 'clear', desc: '', args: []);
+  }
+
+  /// `No rule matched. Check whether the config has a MATCH fallback.`
+  String get diagnosticsNoMatch {
+    return Intl.message('No rule matched. Check whether the config has a MATCH fallback.', name: 'diagnosticsNoMatch', desc: '', args: []);
+  }
+
+  /// `Matched rule`
+  String get matchedRule {
+    return Intl.message('Matched rule', name: 'matchedRule', desc: '', args: []);
+  }
+
+  /// `Matched payload`
+  String get matchedPayload {
+    return Intl.message('Matched payload', name: 'matchedPayload', desc: '', args: []);
+  }
+
+  /// `Target`
+  String get matchedAdapter {
+    return Intl.message('Target', name: 'matchedAdapter', desc: '', args: []);
+  }
+
+  /// `Core runtime`
+  String get coreRuntime {
+    return Intl.message('Core runtime', name: 'coreRuntime', desc: '', args: []);
+  }
+
+  /// `Loading…`
+  String get loading {
+    return Intl.message('Loading…', name: 'loading', desc: '', args: []);
+  }
+
+  /// `No data (core may not be running yet)`
+  String get coreStatsEmpty {
+    return Intl.message('No data (core may not be running yet)', name: 'coreStatsEmpty', desc: '', args: []);
+  }
+
+  /// `Heap in use`
+  String get heapAlloc {
+    return Intl.message('Heap in use', name: 'heapAlloc', desc: '', args: []);
+  }
+
+  /// `Heap obtained`
+  String get heapSys {
+    return Intl.message('Heap obtained', name: 'heapSys', desc: '', args: []);
+  }
+
+  /// `Heap released`
+  String get heapReleased {
+    return Intl.message('Heap released', name: 'heapReleased', desc: '', args: []);
+  }
+
+  /// `Process memory`
+  String get processMemory {
+    return Intl.message('Process memory', name: 'processMemory', desc: '', args: []);
+  }
+
+  /// `GC count`
+  String get gcCount {
+    return Intl.message('GC count', name: 'gcCount', desc: '', args: []);
+  }
+
+  /// `Forced GC`
+  String get forcedGcCount {
+    return Intl.message('Forced GC', name: 'forcedGcCount', desc: '', args: []);
+  }
+
+  /// `GC CPU fraction`
+  String get gcCpuFraction {
+    return Intl.message('GC CPU fraction', name: 'gcCpuFraction', desc: '', args: []);
+  }
+
+  /// `DNS logs`
+  String get dnsResolve {
+    return Intl.message('DNS logs', name: 'dnsResolve', desc: '', args: []);
+  }
+
+  /// `No DNS logs yet. Turn on logs in settings so the core starts pushing them.`
+  String get dnsLogsEmpty {
+    return Intl.message('No DNS logs yet. Turn on logs in settings so the core starts pushing them.', name: 'dnsLogsEmpty', desc: '', args: []);
+  }
+
+  /// `Latest {count} entries (from core logs)`
+  String dnsLogsCount(Object count) {
+    return Intl.message('Latest $count entries (from core logs)', name: 'dnsLogsCount', desc: '', args: [count]);
+  }
+
+  /// `Cancel`
+  String get cancel {
+    return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
+  }
+
+  /// `No snapshot`
+  String get noSnapshot {
+    return Intl.message('No snapshot', name: 'noSnapshot', desc: '', args: []);
+  }
+
+  /// `Scheduled delay test`
+  String get autoTestSection {
+    return Intl.message('Scheduled delay test', name: 'autoTestSection', desc: '', args: []);
+  }
+
+  /// `Enable scheduled delay test`
+  String get autoTestEnable {
+    return Intl.message('Enable scheduled delay test', name: 'autoTestEnable', desc: '', args: []);
+  }
+
+  /// `Only works while the app is in the foreground`
+  String get autoTestEnableDesc {
+    return Intl.message('Only works while the app is in the foreground', name: 'autoTestEnableDesc', desc: '', args: []);
+  }
+
+  /// `Test interval`
+  String get testInterval {
+    return Intl.message('Test interval', name: 'testInterval', desc: '', args: []);
+  }
+
+  /// `min`
+  String get minutesShort {
+    return Intl.message('min', name: 'minutesShort', desc: '', args: []);
+  }
+
+  /// `Target policy group`
+  String get targetGroup {
+    return Intl.message('Target policy group', name: 'targetGroup', desc: '', args: []);
+  }
+
+  /// `Not set (all Selector groups)`
+  String get targetGroupNone {
+    return Intl.message('Not set (all Selector groups)', name: 'targetGroupNone', desc: '', args: []);
+  }
+
+  /// `All Selector groups`
+  String get allSelectorGroups {
+    return Intl.message('All Selector groups', name: 'allSelectorGroups', desc: '', args: []);
+  }
+
+  /// `Auto switch to the fastest node`
+  String get autoSwitchFastest {
+    return Intl.message('Auto switch to the fastest node', name: 'autoSwitchFastest', desc: '', args: []);
+  }
+
+  /// `Only switch after the same node is fastest {count} times in a row — a single test is noisy, switching immediately makes nodes bounce back and forth`
+  String autoSwitchFastestDesc(Object count) {
+    return Intl.message('Only switch after the same node is fastest $count times in a row — a single test is noisy, switching immediately makes nodes bounce back and forth', name: 'autoSwitchFastestDesc', desc: '', args: [count]);
+  }
+
+  /// `Network change`
+  String get networkChangeSection {
+    return Intl.message('Network change', name: 'networkChangeSection', desc: '', args: []);
+  }
+
+  /// `Retest when the network changes`
+  String get retestOnNetworkChange {
+    return Intl.message('Retest when the network changes', name: 'retestOnNetworkChange', desc: '', args: []);
+  }
+
+  /// `After switching between WiFi and cellular, past delays are mostly useless, so run a fresh test immediately`
+  String get retestOnNetworkChangeDesc {
+    return Intl.message('After switching between WiFi and cellular, past delays are mostly useless, so run a fresh test immediately', name: 'retestOnNetworkChangeDesc', desc: '', args: []);
+  }
+
+  /// `Run now`
+  String get runNowSection {
+    return Intl.message('Run now', name: 'runNowSection', desc: '', args: []);
+  }
+
+  /// `Run one test round (may auto switch)`
+  String get testOnce {
+    return Intl.message('Run one test round (may auto switch)', name: 'testOnce', desc: '', args: []);
+  }
+
+  /// `Run the policy above manually once`
+  String get testOnceDesc {
+    return Intl.message('Run the policy above manually once', name: 'testOnceDesc', desc: '', args: []);
+  }
+
+  /// `Done, tested {count} nodes`
+  String testDoneCount(Object count) {
+    return Intl.message('Done, tested $count nodes', name: 'testDoneCount', desc: '', args: [count]);
+  }
+
+  /// `Config rollback`
+  String get rollbackSection {
+    return Intl.message('Config rollback', name: 'rollbackSection', desc: '', args: []);
+  }
+
+  /// `Profile snapshot`
+  String get profileSnapshot {
+    return Intl.message('Profile snapshot', name: 'profileSnapshot', desc: '', args: []);
+  }
+
+  /// `Kept automatically before updating · {time}`
+  String snapshotKeptAt(Object time) {
+    return Intl.message('Kept automatically before updating · $time', name: 'snapshotKeptAt', desc: '', args: [time]);
+  }
+
+  /// `Restore previous profile`
+  String get restorePreviousProfile {
+    return Intl.message('Restore previous profile', name: 'restorePreviousProfile', desc: '', args: []);
+  }
+
+  /// `Overwrite the current profile with the snapshot`
+  String get restorePreviousProfileDesc {
+    return Intl.message('Overwrite the current profile with the snapshot', name: 'restorePreviousProfileDesc', desc: '', args: []);
+  }
+
+  /// `Restore the previous profile?`
+  String get restoreConfirmTitle {
+    return Intl.message('Restore the previous profile?', name: 'restoreConfirmTitle', desc: '', args: []);
+  }
+
+  /// `The current profile will be overwritten by the snapshot. Re-apply the config after restoring.`
+  String get restoreConfirmDesc {
+    return Intl.message('The current profile will be overwritten by the snapshot. Re-apply the config after restoring.', name: 'restoreConfirmDesc', desc: '', args: []);
+  }
+
+  /// `Restore`
+  String get restore {
+    return Intl.message('Restore', name: 'restore', desc: '', args: []);
+  }
+
+  /// `Restored`
+  String get restoreSuccess {
+    return Intl.message('Restored', name: 'restoreSuccess', desc: '', args: []);
+  }
+
+  /// `Restore failed`
+  String get restoreFailed {
+    return Intl.message('Restore failed', name: 'restoreFailed', desc: '', args: []);
+  }
+
+  /// `Timers only run while the app is in the foreground (Flutter timers are suspended in background). Persistent automation needs native support.`
+  String get automationTip {
+    return Intl.message('Timers only run while the app is in the foreground (Flutter timers are suspended in background). Persistent automation needs native support.', name: 'automationTip', desc: '', args: []);
+  }
+
+  /// `Automation`
+  String get automation {
+    return Intl.message('Automation', name: 'automation', desc: '', args: []);
+  }
+
+  /// `Scheduled tests / best-node pick / network change / rollback`
+  String get automationDesc {
+    return Intl.message('Scheduled tests / best-node pick / network change / rollback', name: 'automationDesc', desc: '', args: []);
+  }
+
+  /// `Today / this month / last 14 days`
+  String get statisticsDesc {
+    return Intl.message('Today / this month / last 14 days', name: 'statisticsDesc', desc: '', args: []);
+  }
+
+  /// `Per-app routing`
+  String get appRouting {
+    return Intl.message('Per-app routing', name: 'appRouting', desc: '', args: []);
+  }
+
+  /// `Generate PROCESS-NAME rules`
+  String get appRoutingDesc {
+    return Intl.message('Generate PROCESS-NAME rules', name: 'appRoutingDesc', desc: '', args: []);
+  }
+
+  /// `Diagnostics`
+  String get diagnostics {
+    return Intl.message('Diagnostics', name: 'diagnostics', desc: '', args: []);
+  }
+
+  /// `Rule test / core memory`
+  String get diagnosticsDesc {
+    return Intl.message('Rule test / core memory', name: 'diagnosticsDesc', desc: '', args: []);
+  }
+
+  /// `Where should {label} go`
+  String appRoutingPickTitle(Object label) {
+    return Intl.message('Where should $label go', name: 'appRoutingPickTitle', desc: '', args: [label]);
+  }
+
+  /// `Follow rules (not set)`
+  String get followRulesNotSet {
+    return Intl.message('Follow rules (not set)', name: 'followRulesNotSet', desc: '', args: []);
+  }
+
+  /// `No app has a target yet`
+  String get noRoutingTargets {
+    return Intl.message('No app has a target yet', name: 'noRoutingTargets', desc: '', args: []);
+  }
+
+  /// `Rule text`
+  String get rulesText {
+    return Intl.message('Rule text', name: 'rulesText', desc: '', args: []);
+  }
+
+  /// `Copy and paste it into the rules section of the profile (it must come before general rules to take effect)`
+  String get rulesTextDesc {
+    return Intl.message('Copy and paste it into the rules section of the profile (it must come before general rules to take effect)', name: 'rulesTextDesc', desc: '', args: []);
+  }
+
+  /// `Copied`
+  String get copied {
+    return Intl.message('Copied', name: 'copied', desc: '', args: []);
+  }
+
+  /// `{count} apps assigned`
+  String routingCount(Object count) {
+    return Intl.message('$count apps assigned', name: 'routingCount', desc: '', args: [count]);
+  }
+
+  /// `Hide system apps`
+  String get hideSystemApps {
+    return Intl.message('Hide system apps', name: 'hideSystemApps', desc: '', args: []);
+  }
+
+  /// `Show system apps`
+  String get showSystemApps {
+    return Intl.message('Show system apps', name: 'showSystemApps', desc: '', args: []);
+  }
+
+  /// `Generate rules`
+  String get generateRules {
+    return Intl.message('Generate rules', name: 'generateRules', desc: '', args: []);
+  }
+
+  /// `Clear all`
+  String get clearAll {
+    return Intl.message('Clear all', name: 'clearAll', desc: '', args: []);
+  }
+
+  /// `Follow rules`
+  String get followRules {
+    return Intl.message('Follow rules', name: 'followRules', desc: '', args: []);
+  }
+
+  /// `Details`
+  String get details {
+    return Intl.message('Details', name: 'details', desc: '', args: []);
+  }
+
+  /// `Connection details`
+  String get connectionDetail {
+    return Intl.message('Connection details', name: 'connectionDetail', desc: '', args: []);
+  }
+
+  /// `Destination IP`
+  String get destinationIP {
+    return Intl.message('Destination IP', name: 'destinationIP', desc: '', args: []);
+  }
+
+  /// `Process`
+  String get process {
+    return Intl.message('Process', name: 'process', desc: '', args: []);
+  }
+
+  /// `Process path`
+  String get processPath {
+    return Intl.message('Process path', name: 'processPath', desc: '', args: []);
+  }
+
+  /// `Destination ASN`
+  String get destinationASN {
+    return Intl.message('Destination ASN', name: 'destinationASN', desc: '', args: []);
+  }
+
+  /// `Destination region`
+  String get destinationRegion {
+    return Intl.message('Destination region', name: 'destinationRegion', desc: '', args: []);
+  }
+
+  /// `Source ASN`
+  String get sourceASN {
+    return Intl.message('Source ASN', name: 'sourceASN', desc: '', args: []);
+  }
+
+  /// `Source region`
+  String get sourceRegion {
+    return Intl.message('Source region', name: 'sourceRegion', desc: '', args: []);
+  }
+
+  /// `Special rules`
+  String get specialRules {
+    return Intl.message('Special rules', name: 'specialRules', desc: '', args: []);
+  }
+
+  /// `Special proxy`
+  String get specialProxy {
+    return Intl.message('Special proxy', name: 'specialProxy', desc: '', args: []);
+  }
+
+  /// `Chains`
+  String get chains {
+    return Intl.message('Chains', name: 'chains', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

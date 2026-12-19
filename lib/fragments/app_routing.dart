@@ -82,12 +82,12 @@ class _AppRoutingFragmentState extends State<AppRoutingFragment> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Text(
-                '${package.label} 走哪里',
+                appLocalizations.appRoutingPickTitle(package.label),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
             ListTile(
-              title: const Text('跟随规则(不设置)'),
+              title: Text(appLocalizations.followRulesNotSet),
               trailing: current == null ? const Icon(Icons.check) : null,
               onTap: () => Navigator.of(context).pop(''),
             ),
@@ -126,7 +126,7 @@ class _AppRoutingFragmentState extends State<AppRoutingFragment> {
     final text = _buildRulesText();
     if (text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('还没有为任何应用指定目标')),
+        SnackBar(content: Text(appLocalizations.noRoutingTargets)),
       );
       return;
     }
@@ -142,13 +142,13 @@ class _AppRoutingFragmentState extends State<AppRoutingFragment> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '规则文本',
+                appLocalizations.rulesText,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 8),
-              const Text(
-                '复制后贴到配置的 rules 段(放在通用规则之前才生效)',
-                style: TextStyle(fontSize: 12, color: Colors.grey),
+              Text(
+                appLocalizations.rulesTextDesc,
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
               ),
               const SizedBox(height: 12),
               Flexible(
@@ -171,11 +171,11 @@ class _AppRoutingFragmentState extends State<AppRoutingFragment> {
                       if (!mounted) return;
                       Navigator.of(context).pop();
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('已复制')),
+                        SnackBar(content: Text(appLocalizations.copied)),
                       );
                     },
                     icon: const Icon(Icons.copy, size: 18),
-                    label: const Text('复制'),
+                    label: Text(appLocalizations.copy),
                   ),
                 ],
               ),
@@ -201,7 +201,7 @@ class _AppRoutingFragmentState extends State<AppRoutingFragment> {
             children: [
               Expanded(
                 child: Text(
-                  '已指定 ${_routing.length} 个应用',
+                  appLocalizations.routingCount(_routing.length),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ),
@@ -211,7 +211,11 @@ class _AppRoutingFragmentState extends State<AppRoutingFragment> {
                   _showSystem ? Icons.visibility_off : Icons.visibility,
                   size: 18,
                 ),
-                label: Text(_showSystem ? '隐藏系统应用' : '显示系统应用'),
+                label: Text(
+                  _showSystem
+                      ? appLocalizations.hideSystemApps
+                      : appLocalizations.showSystemApps,
+                ),
               ),
             ],
           ),
@@ -223,7 +227,7 @@ class _AppRoutingFragmentState extends State<AppRoutingFragment> {
               FilledButton.icon(
                 onPressed: _showRules,
                 icon: const Icon(Icons.rule, size: 18),
-                label: const Text('生成规则'),
+                label: Text(appLocalizations.generateRules),
               ),
               const SizedBox(width: 8),
               TextButton(
@@ -233,7 +237,7 @@ class _AppRoutingFragmentState extends State<AppRoutingFragment> {
                         setState(() => _routing = {});
                         await _save();
                       },
-                child: const Text('全部清除'),
+                child: Text(appLocalizations.clearAll),
               ),
             ],
           ),
@@ -251,7 +255,7 @@ class _AppRoutingFragmentState extends State<AppRoutingFragment> {
                       title: Text(package.label),
                       subtitle: Text(package.packageName),
                       trailing: Text(
-                        target ?? '跟随规则',
+                        target ?? appLocalizations.followRules,
                         style: TextStyle(
                           fontSize: 13,
                           color: target == null
