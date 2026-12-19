@@ -1,3 +1,4 @@
+import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/services/node_metrics.dart';
 import 'package:fl_clash/services/traffic_statistics.dart';
@@ -99,9 +100,9 @@ class _StatisticsFragmentState extends State<StatisticsFragment> {
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
         child: Row(
           children: [
-            item('今日', _today),
-            item('昨日', _yesterday),
-            item('本月', _month),
+            item(appLocalizations.today, _today),
+            item(appLocalizations.yesterday, _yesterday),
+            item(appLocalizations.thisMonth, _month),
           ],
         ),
       ),
@@ -123,7 +124,7 @@ class _StatisticsFragmentState extends State<StatisticsFragment> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '最近 14 天',
+              appLocalizations.statisticsRecentDays(14),
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: 16),
@@ -195,12 +196,12 @@ class _StatisticsFragmentState extends State<StatisticsFragment> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '节点质量',
+              appLocalizations.nodeQuality,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: 4),
             Text(
-              '按最近延迟排序,最多显示 20 个',
+              appLocalizations.nodeQualityDesc(20),
               style: TextStyle(
                 fontSize: 11,
                 color: colorScheme.onSurfaceVariant,
@@ -209,7 +210,7 @@ class _StatisticsFragmentState extends State<StatisticsFragment> {
             const SizedBox(height: 8),
             if (_nodeNames.isEmpty)
               Text(
-                '还没有测速记录。到代理页测一次速就会开始积累。',
+                appLocalizations.nodeQualityEmpty,
                 style: TextStyle(
                   fontSize: 13,
                   color: colorScheme.onSurfaceVariant,
@@ -230,9 +231,9 @@ class _StatisticsFragmentState extends State<StatisticsFragment> {
     final jitter = nodeMetrics.jitter(name);
     final rate = nodeMetrics.successRate(name);
     final details = <String>[];
-    if (average != null) details.add('均值 $average ms');
-    if (jitter != null) details.add('抖动 $jitter ms');
-    if (rate != null) details.add('成功率 ${(rate * 100).round()}%');
+    if (average != null) details.add(appLocalizations.nodeAverageDelay(average));
+    if (jitter != null) details.add(appLocalizations.nodeJitter(jitter));
+    if (rate != null) details.add(appLocalizations.nodeSuccessRate((rate * 100).round()));
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -259,7 +260,7 @@ class _StatisticsFragmentState extends State<StatisticsFragment> {
             ),
           ),
           Text(
-            latest == null ? '超时' : '$latest ms',
+            latest == null ? appLocalizations.timeout : '$latest ms',
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -285,8 +286,7 @@ class _StatisticsFragmentState extends State<StatisticsFragment> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: Text(
-            '统计基于 core 的累计流量,每 30 秒采样一次。'
-            '进程重启或手动重置后从零开始,后台挂起期间的量会在恢复时补齐。',
+            appLocalizations.statisticsTip,
             style: TextStyle(
               fontSize: 12,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -300,7 +300,7 @@ class _StatisticsFragmentState extends State<StatisticsFragment> {
               TextButton.icon(
                 onPressed: _load,
                 icon: const Icon(Icons.refresh, size: 18),
-                label: const Text('刷新'),
+                label: Text(appLocalizations.refresh),
               ),
               const Spacer(),
               TextButton(
@@ -308,7 +308,7 @@ class _StatisticsFragmentState extends State<StatisticsFragment> {
                   await trafficStatistics.clear();
                   await _load();
                 },
-                child: const Text('清空统计'),
+                child: Text(appLocalizations.clearStatistics),
               ),
             ],
           ),

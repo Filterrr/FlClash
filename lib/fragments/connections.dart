@@ -245,7 +245,7 @@ class _ConnectionsFragmentState extends State<ConnectionsFragment> {
                             children: [
                           IconButton(
                             icon: const Icon(Icons.info_outline),
-                            tooltip: '详情',
+                            tooltip: appLocalizations.details,
                             onPressed: () => showConnectionDetail(context, connection),
                           ),
                           IconButton(
@@ -408,7 +408,7 @@ class ConnectionsSearchDelegate extends SearchDelegate {
                           children: [
                         IconButton(
                           icon: const Icon(Icons.info_outline),
-                          tooltip: '详情',
+                          tooltip: appLocalizations.details,
                           onPressed: () => showConnectionDetail(context, connection),
                         ),
                         IconButton(
@@ -511,27 +511,33 @@ class _ConnectionDetailSheet extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           children: [
             Text(
-              '连接详情',
+              appLocalizations.connectionDetail,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 12),
-            _row('目标 IP', metadata.destinationIP),
-            _row('域名', metadata.host),
-            _row('端口', metadata.destinationPort),
-            _row('网络', metadata.network),
-            _row('来源', metadata.sourceIP),
-            _row('进程', metadata.process),
-            _row('进程路径', extra.processPath),
+            _row(appLocalizations.destinationIP, metadata.destinationIP),
+            _row(appLocalizations.domain, metadata.host),
+            _row(appLocalizations.port, metadata.destinationPort),
+            _row(appLocalizations.network, metadata.network),
+            _row(appLocalizations.source, metadata.sourceIP),
+            _row(appLocalizations.process, metadata.process),
+            _row(appLocalizations.processPath, extra.processPath),
             _row('SNI', extra.sniffHost),
-            _row('DNS 模式', extra.dnsMode),
-            _row('命中规则', _ruleText),
-            _row('目标 ASN', extra.destinationIPASN),
-            _row('目标地区', extra.destinationGeoIP.join(', ')),
-            _row('来源 ASN', extra.sourceIPASN),
-            _row('来源地区', extra.sourceGeoIP.join(', ')),
-            _row('特殊规则', extra.specialRules),
-            _row('特殊代理', extra.specialProxy),
-            _row('链路', connection.chains.join(' -> ')),
+            _row(appLocalizations.dnsMode, extra.dnsMode),
+            _row(appLocalizations.matchedRule, _ruleText),
+            _row(appLocalizations.destinationASN, extra.destinationIPASN),
+            _row(
+              appLocalizations.destinationRegion,
+              extra.destinationGeoIP.join(', '),
+            ),
+            _row(appLocalizations.sourceASN, extra.sourceIPASN),
+            _row(
+              appLocalizations.sourceRegion,
+              extra.sourceGeoIP.join(', '),
+            ),
+            _row(appLocalizations.specialRules, extra.specialRules),
+            _row(appLocalizations.specialProxy, extra.specialProxy),
+            _row(appLocalizations.chains, connection.chains.join(' -> ')),
           ],
         ),
       ),
